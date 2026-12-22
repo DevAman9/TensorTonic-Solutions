@@ -1,0 +1,1 @@
+Keep in mind the dimensions of the logic functions. use keep dims at all times
