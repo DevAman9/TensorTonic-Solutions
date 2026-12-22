@@ -6,12 +6,16 @@ def softmax_stability_analysis(z: list) -> dict:
     """
     x = np.array(z, dtype=np.float64)
     max = np.max(z)
-    exp = np.exp(z)
-    naive_sum = np.sum(exp)
-    naive = np.divide(exp, naive_sum)
-    stable_num = np.exp(np.subtract(z, max))
+    naive_num = np.exp(z)
+    stable_num = np.exp(z-max)
+    naive_sum = np.sum(naive_num)
     stable_sum = np.sum(stable_num)
-    stable = np.divide(stable_num, stable_sum)
-    issues = (abs(np.sum(naive) - 1) > 1e-6) or not np.all(np.isfinite(naive))
-    dicts = {"naive": naive, "stable": stable, "naive_has_issues": issues}
-    return dicts
+    naive = naive_num/naive_sum
+    stable = stable_num/stable_sum
+    issues = False
+    if not (np.isfinite(naive)).all() or (1 - np.sum(naive)) > 0.000001: 
+        issues = True
+    return {"naive": naive, "stable": stable, "naive_has_issues": issues}
+    
+    
+    
