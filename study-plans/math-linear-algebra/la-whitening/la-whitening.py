@@ -18,5 +18,5 @@ def whiten(X: list) -> np.ndarray:
         if (v[idx, j] < 0): 
             v[:, j] = v[:, j] * -1
     white = xc @ v * scale
-    
+    # finally solved it. damn took me a solid 84 minutes to figure this out. 
     return white
