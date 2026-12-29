@@ -10,6 +10,7 @@ def gradient_check_product_chain(
     """
     Returns loss, analytic gradients, numerical gradients, and maximum error.
     """
+    # full blind resolve. i needed some hints solving the first time a week ago. but i resolved it without any hints at all. Good leap for me. 
     loss = ((a*b) + c)*f
     numerical_a = (((a+h)*b) + c)*f
 
