@@ -10,16 +10,19 @@ def gradient_check_product_chain(
     """
     Returns loss, analytic gradients, numerical gradients, and maximum error.
     """
-    e = (a*b) + c
-    loss = e * f
-    ag = np.array([b*f, a*f, f, e])
-    num_a = (((a+h) * b + c)*f - loss) / h
-    num_b = (((a) * (b+h) + c)*f - loss) / h
-    num_c = (((a) * (b) + (c+h))*f - loss) / h
-    num_f = (((a) * (b) + (c))*(f+h) - loss) / h
-    # we dont have to recompute the derived values after getting the numerical gradients. 
-    ng = np.array([num_a, num_b, num_c, num_f])
-    diff = np.subtract(ag, ng)
-    print(f"The ag array is : {ag}", f"The ng array is : {ng}")
-    return (loss, ag, ag, np.max(np.abs(diff)))
+    loss = ((a*b) + c)*f
+    numerical_a = (((a+h)*b) + c)*f
+
+    
+    numerical_b = (((a)*(b+h)) + c)*f
+    numerical_c = (((a)*b) + (c+h))*f 
+    numerical_f = (((a)*b) + c)* (f+h)
+
+    analytical = [b*f, a*f, f, (a*b)+c]
+    numerical = [numerical_a, numerical_b, numerical_c, numerical_f]
+    numerical = np.divide((np.subtract(numerical, loss)), h)
+
+    difference = np.max(np.abs(np.subtract(analytical, numerical)))
+
+    return (loss, numerical, analytical, difference)
     
